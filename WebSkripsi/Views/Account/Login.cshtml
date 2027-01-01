@@ -1,0 +1,50 @@
+﻿@using WebSkripsi.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<main class="page-center">
+    <div class="login-card">
+        <h3 class="text-center mb-4">Login Akun</h3>
+
+        @using (Html.BeginForm("Login", "Account",
+            new { ReturnUrl = ViewBag.ReturnUrl },
+            FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-check mb-4">
+                @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input" })
+                @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label ms-2" })
+            </div>
+
+            <button type="submit" class="btn btn-login">
+                Masuk
+            </button>
+
+            <p class="text-center mt-4">
+                Belum punya akun?
+                @Html.ActionLink("Daftar di sini", "Register", null, new { @class = "link-register" })
+            </p>
+        }
+    </div>
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

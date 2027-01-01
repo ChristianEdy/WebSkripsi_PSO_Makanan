@@ -1,0 +1,59 @@
+Id;Nama;Energi;Protein;Lemak;Karbohidrat;Kalium;Fosfor;Purin
+SS1;Bayam putih;16;0.9;0.4;2.9;456.4;76;21
+SS2;Bayam merah;41;2.2;0.8;6.3;60;80;21
+SS3;Buah kelor;38;1.5;0.2;7.5;216;54;12
+SS4;Buncis;34;2.4;0.3;7.2;250;42;15
+SS5;Bunga pepaya;45;2.6;0.3;8.1;478.3;113;50
+SS6;Bunga turi;42;2;1.1;6.1;97.4;23;27
+SS7;Daun bluntas;44;1.8;0.5;9.4;85;49;12
+SS8;Daun gandaria;63;3.1;0.3;14;127.7;45;12
+SS9;Daun jambu mete muda;78;4.6;0.5;16.2;670.5;64;23
+SS10;Daun kacang panjang;30;3.1;0.3;5.8;458.6;66;12
+SS11;Daun katuk;59;6.4;1;9.9;478.8;98;13
+SS12;Daun kecipir;52;5;0.5;8.5;114;81;10
+SS13;Daun kedondong;59;3.5;0.3;13.4;579;82;11
+SS14;Daun kelor;92;5.1;1.6;14.3;298;76;9
+SS15;Daun kenikir;45;3.7;0.5;6.6;431;65;11
+SS16;Kool/kubis;51;2.5;1.1;8;100;50;13
+SS17;Daun labu siam;34;4;0.4;4.7;630;70;12
+SS18;Daun labu kuning;34;3.6;0.6;4.5;630;99;14
+SS19;Daun lamtoro;87;8.3;1.8;14.4;197.7;174;15
+SS20;Daun melinjo;104;5;1.3;21.3;604.8;82;150
+SS21;Daun pakis;39;4.5;0.4;6.9;200;159;19
+SS22;Daun pare;49;2.7;1;8.4;498;70;26
+SS23;Daun pepaya;87;8;2;11.9;926.6;63;95
+SS24;Daun singkong;50;6.2;1.1;7.1;23.1;99;99
+SS25;Daun talas;59;3;0.4;13.5;854.1;50;24
+SS26;Daun ubi kuning;62;3.7;0.3;11.1;0;40;90
+SS27;Daun ubi merah;48;3;0.3;10.8;517.3;81;95
+SS28;Daun ubi putih;46;2.8;0.2;8.2;0;50;99
+SS29;Gambas/patola;19;0.8;0.2;4.1;109.1;33;0
+SS30;Genjer;35;1.7;0.2;7.7;905.8;33;94
+SS31;Jamur kuping;21;3.8;0.6;0.9;726.1;94;448
+SS32;Jamur merang;30;3.5;0.2;4;300;117;96
+SS33;Jamur tiram;30;1.9;0.1;5.5;226;83;50
+SS34;Jantung pisang;32;1.2;0.3;7.1;524;50;90
+SS35;Jengkol;192;5.4;0.3;40.7;241;150;129
+SS36;Kacang panjang;31;2.3;0.1;5.3;213;64;50
+SS37;Kangkung;28;3.4;0.7;3.9;250.1;54;76
+SS38;Kecipir muda;32;2.9;0.2;5.8;103.8;37;15
+SS39;Bunga turi;51;1.8;0.6;9.6;97.4;29;27
+SS40;Ketimun;8;0.2;0.2;1.4;57.1;95;7.3
+SS41;Bunga Kol;25;2.4;0.2;4.9;187;72;51
+SS42;Labu kuning;51;1.7;0.5;10;220;180;18
+SS43;Labu siam;30;0.6;0.1;6.7;167.1;25;18
+SS44;Nangka muda;57;2;0.4;11.3;246.5;29;95
+SS45;Paria;19;1;0.4;3.6;277.7;65;23
+SS46;Pepaya muda;29;2.1;0.1;4.9;211.2;16;12
+SS47;Petai;92;5.4;1.1;15.2;221;170;19
+SS48;Rebung;25;0.8;0.1;5.3;206;5;12
+SS49;Rumput laut;41;1.4;0.3;8.1;380;20;262
+SS50;Sawi;28;2.3;0.3;4;436.5;38;11
+SS51;Sawi putih/pecai;9;1;0.1;1.7;193.1;42;12
+SS52;Selada air;17;3.1;0.2;2.2;260.7;152;4
+SS53;Taoge kacang hijau;34;3.7;1.2;4.3;93.3;74;4.7
+SS54;Taoge kacang kedelai;76;9;2.6;6.4;212.4;65;80
+SS55;Terong;28;1.1;0.2;5.5;187;37;51
+SS56;Tomat merah;24;1.3;0.5;4.7;169.4;77;3.1
+SS57;Tomat muda;24;2;0.7;3.3;210;27;6.6
+SS58;Wortel;36;1;0.6;7.9;245;74;2.1

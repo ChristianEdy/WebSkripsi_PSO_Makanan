@@ -1,0 +1,95 @@
+﻿/* ===== LOGIN PAGE ===== */
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    border-radius: 0;
+    backdrop-filter: blur(5px);
+    padding-top: 4px; /* kecil dari biasanya */
+    padding-bottom: 4px;
+    min-height: 40px; /* bisa disesuaikan lagi */
+}
+
+.navbar-nav .nav-link {
+    padding: 0.3rem 0.7rem;
+}
+
+.navbar-brand {
+    font-size: 18px; /* kecilin teks brand */
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.nav-link {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 15px;
+}
+.page-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Card */
+.login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+    /* Title */
+    .login-card h3 {
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* Input */
+    .login-card .form-control {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 2px solid #e5e7eb;
+        transition: 0.3s;
+    }
+
+        .login-card .form-control:focus {
+            border-color: #ffb703;
+            box-shadow: 0 0 0 0.2rem rgba(255,183,3,.25);
+        }
+
+/* Button */
+.btn-login {
+    width: 100%;
+    background: #ffb703;
+    color: white;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+    .btn-login:hover {
+        background: #fb8500;
+        transform: scale(1.03);
+    }
+
+/* Link */
+.link-register {
+    color: #ff8800;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .link-register:hover {
+        text-decoration: underline;
+    }
+
+/* Checkbox */
+.form-check-label {
+    color: #555;
+}

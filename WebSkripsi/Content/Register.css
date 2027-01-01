@@ -1,0 +1,68 @@
+﻿/* ===== REGISTER PAGE ===== */
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    border-radius: 0;
+    backdrop-filter: blur(5px);
+    padding-top: 4px; /* kecil dari biasanya */
+    padding-bottom: 4px;
+    min-height: 40px; /* bisa disesuaikan lagi */
+}
+
+.navbar-nav .nav-link {
+    padding: 0.3rem 0.7rem;
+}
+
+.navbar-brand {
+    font-size: 18px; /* kecilin teks brand */
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.nav-link {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 15px;
+}
+body {
+    background: linear-gradient(135deg, #fffaf0, #fff1cc);
+}
+
+/* Card register */
+.register-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+    max-width: 520px;
+    margin: auto;
+}
+
+    /* Input */
+    .register-card .form-control,
+    .register-card select {
+        background: #fff;
+        border: 1px solid #374151;
+        color: #000000;
+    }
+
+        .register-card .form-control:focus {
+            background: #fff;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 .2rem rgba(34,197,94,.25);
+        }
+
+/* Button */
+.btn-register {
+    background: #22c55e;
+    border: none;
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+    .btn-register:hover {
+        background: #16a34a;
+    }

@@ -1,0 +1,332 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    @model WebSkripsi.Models.InputViewModel
+
+
+}
+
+
+
+@using (Html.BeginForm("Hitung", "InputDataPasien", FormMethod.Post))
+{
+   
+  <div class="page-center">
+      <div class="form-wrapper">
+          <div class="form-title">💡 Sistem Rekomendasi Menu</div>
+
+          <div class="form-container">
+              <!-- Kolom Kiri -->
+              <div class="form-column">
+                  <div class="form-group">
+                      @Html.TextBoxFor(m => m.klien.nama, new { @class = "form-input", placeholder = "Nama Lengkap" })
+                      @Html.ValidationMessageFor(m => m.klien.nama, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.TextBoxFor(m => m.klien.berat, new { @class = "form-input", placeholder = "Berat Badan (kg)" })
+
+                      @Html.ValidationMessageFor(m => m.klien.berat, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.klien.Jk,
+                          new SelectList(new[] { "laki-laki", "perempuan" }),
+                          "Pilih jenis kelamin",
+                          new { @class = "form-input" })
+                      @Html.ValidationMessageFor(m => m.klien.Jk, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.klien.Menumakan,
+                          new SelectList(new[] {
+                              new { Value = "1", Text = "Menu Harian" },
+                              new { Value = "2", Text = "Menu 2 Kali Sehari" },
+                              new { Value = "3", Text = "Menu 3 Kali Sehari" }
+                          }, "Value", "Text", 1),
+                          new { @class = "form-input" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.Pokok, new MultiSelectList(Model.DaftarPokok, "Id", "Nama"), null,
+                          new { @class = "form-input select2-pokok", multiple = "multiple" })
+                      @Html.ValidationMessageFor(m => m.Lauk, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.Sayur, new MultiSelectList(Model.DaftarSayur, "Id", "Nama"), null,
+                          new { @class = "form-input select2-sayur", multiple = "multiple" })
+                      @Html.ValidationMessageFor(m => m.Lauk, "", new { @class = "text-danger" })
+                  </div>
+              </div>
+
+              <!-- Kolom Kanan -->
+              <div class="form-column">
+                  <div class="form-group">
+                      @Html.TextBoxFor(m => m.klien.tinggi, new { @class = "form-input", placeholder = "Tinggi Badan (cm)" })
+
+                      @Html.ValidationMessageFor(m => m.klien.tinggi, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.TextBoxFor(m => m.klien.umur, new { @class = "form-input", placeholder = "Usia" })
+                      @Html.ValidationMessageFor(m => m.klien.umur, "", new { @class = "text-danger" })
+                  </div>
+
+                  @Html.DropDownListFor(m => m.klien.aktivitas,
+      new SelectList(new[]
+      {
+          new { Value="minim", Text="Minim Aktivitas Fisik" },
+          new { Value="ringan", Text="Aktivitas Fisik Ringan" },
+          new { Value="sedang", Text="Aktivitas Fisik Sedang" },
+          new { Value="berat",  Text="Aktivitas Fisik Berat" }
+      }, "Value", "Text"),
+      "Tingkat Aktivitas Harian",
+      new { @class = "form-input" })
+
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.Lauk, new MultiSelectList(Model.DaftarLauk, "Id", "Nama"), null,
+                          new { @class = "form-input select2-lauk", multiple = "multiple" })
+                      @Html.ValidationMessageFor(m => m.Lauk, "", new { @class = "text-danger" })
+                  </div>
+
+                  <div class="form-group">
+                      @Html.DropDownListFor(m => m.Buah, new MultiSelectList(Model.DaftarBuah, "Id", "Nama"), null,
+                          new { @class = "form-input select2-buah", multiple = "multiple" })
+
+                  </div>
+              </div>
+          </div>
+
+          <div class="form-submit text-center">
+              <button type="submit" class="btn-submit">
+                  <i class="bi bi-clipboard2-check"></i> Perencanaan Menu
+              </button>
+          </div>
+          <button type="submit" class="btn-secondary"
+                  formaction="@Url.Action("Pengujian", "InputDataPasien")">
+              <i class="bi bi-speedometer"></i> Uji PSO (20 Iterasi)
+          </button>
+      </div>
+  </div>
+   
+}
+
+
+<script>
+    $(document).ready(function () {
+
+
+        const info = {
+            "minim aktivitas fisik": "Jarang berolahraga, lebih banyak duduk.",
+            "aktivitas fisik ringan": "Aktivitas ringan atau olahraga 1–2x/minggu.",
+            "aktivitas fisik sedang": "Olahraga rutin 3–5x/minggu.",
+            "aktivitas fisik berat": "Pekerjaan berat atau olahraga intens harian."
+        };
+
+        document.getElementById("aktivitasSelect").addEventListener("change", function () {
+            document.getElementById("aktivitasInfo").innerText =
+                info[this.value] || "Pilih tingkat aktivitas harian Anda";
+        });
+
+
+        // ===== LIVE SEARCH =====
+        $("#searchInput").on("keyup", function () {
+            var input = $(this).val().toLowerCase();
+            $(".table-menu tbody tr").each(function () {
+                var text = $(this).data("search");
+                $(this).toggle(text.includes(input));
+            });
+        });
+
+        // ===== VALIDASI ANGKA =====
+        $.validator.methods.number = function (value, element) {
+            value = value.replace(",", ".");
+            return this.optional(element) || !isNaN(value);
+        };
+
+        // ===== SELECT2 =====
+        $(".select2-pokok").select2({ placeholder: "Pilih makanan pokok", allowClear: true });
+        $(".select2-lauk").select2({ placeholder: "Pilih lauk", allowClear: true });
+        $(".select2-buah").select2({ placeholder: "Pilih buah", allowClear: true });
+        $(".select2-sayur").select2({ placeholder: "Pilih sayuran", allowClear: true });
+
+    });
+</script>
+<!-- Styling modern -->
+<style>
+    @@media (max-width: 768px) {
+        .form-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    body {
+        background: linear-gradient(to right, #fdfcfb, #e2d1c3);
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding-top: 15px;
+    }
+    body, html {
+        height: 100%;
+        margin: 0;
+    }
+
+    /* Menengahkan seluruh form secara vertikal dan horizontal */
+    .page-center {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .form-wrapper {
+        background: #fff;
+        border-radius: 25px;
+        max-width: 1200px; /* diperlebar */
+        width: 90%; /* biar fleksibel */
+        margin: auto;
+        padding: 25px 35px; /* lebih pendek */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* jaga tetap tengah */
+    }
+
+    .form-title {
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 5px;
+        color: #444;
+        letter-spacing: 0.5px;
+    }
+    
+
+    .form-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 40px;
+    }
+
+    .form-column {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .form-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-input,
+    .form-select {
+        width: 100%; /* seragam memenuhi kolom */
+        padding: 12px 16px;
+        border: 2px solid #ddd;
+        border-radius: 12px;
+        font-size: 15px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        box-sizing: border-box; /* penting agar width konsisten */
+    }
+
+        /* Hover dan focus lembut */
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #FFB300;
+            box-shadow: 0 0 8px rgba(255, 179, 0, 0.3);
+            outline: none;
+        }
+    ::placeholder {
+        color: #a1a1a1;
+        font-size: 14px;
+    }
+
+    .unit-label {
+        margin-left: 8px;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .text-danger {
+        color: #d9534f;
+        font-size: 13px;
+        position: absolute;
+        bottom: -18px;
+    }
+
+    .form-submit {
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .form-button {
+        width: 100%;
+        padding: 14px 24px;
+        border-radius: 30px;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s;
+    }
+
+        .form-button:hover {
+            transform: translateY(-2px);
+        }
+
+    .btn-submit {
+        background: #ffb703;
+        color: white;
+        padding: 12px 35px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-submit:hover {
+            background: #fb8500;
+            transform: scale(1.05);
+        }
+
+
+
+
+    .form-wrapper {
+        padding: 30px 25px;
+    }
+
+
+
+
+    .navbar {
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        border-radius: 0;
+        backdrop-filter: blur(5px);
+        padding-top: 4px; /* kecil dari biasanya */
+        padding-bottom: 4px;
+        min-height: 40px; /* bisa disesuaikan lagi */
+    }
+    .navbar-nav .nav-link {
+        padding: 0.3rem 0.7rem;
+    }
+
+    .navbar-brand {
+        font-size: 18px; /* kecilin teks brand */
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .nav-link {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        font-size: 15px;
+    }
+</style>
+
+<!-- Tambah font & ikon modern -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">

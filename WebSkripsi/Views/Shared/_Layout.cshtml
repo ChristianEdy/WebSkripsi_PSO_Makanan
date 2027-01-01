@@ -1,0 +1,182 @@
+﻿@using Microsoft.AspNet.Identity
+@using WebSkripsi.Models
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Sistem Rekomendasi Menu</title>
+
+    <!-- Bootstrap -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Global -->
+    <link href="~/Content/site.css" rel="stylesheet" />
+
+    <!-- Register (WAJIB) -->
+    <link href="~/Content/register.css" rel="stylesheet" />
+    <link href="~/Content/Login.css" rel="stylesheet" />
+
+    <!-- jQuery -->
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+    <!-- Select2 -->
+    <link href="~/Content/css/select2.min.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.min.js"></script>
+
+    <!-- Validation -->
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+
+
+            const info = {
+                "minim aktivitas fisik": "Jarang berolahraga, lebih banyak duduk.",
+                "aktivitas fisik ringan": "Aktivitas ringan atau olahraga 1–2x/minggu.",
+                "aktivitas fisik sedang": "Olahraga rutin 3–5x/minggu.",
+                "aktivitas fisik berat": "Pekerjaan berat atau olahraga intens harian."
+            };
+
+            document.getElementById("aktivitasSelect").addEventListener("change", function () {
+                document.getElementById("aktivitasInfo").innerText =
+                    info[this.value] || "Pilih tingkat aktivitas harian Anda";
+            });
+
+
+            // ===== LIVE SEARCH =====
+            $("#searchInput").on("keyup", function () {
+                var input = $(this).val().toLowerCase();
+                $(".table-menu tbody tr").each(function () {
+                    var text = $(this).data("search");
+                    $(this).toggle(text.includes(input));
+                });
+            });
+
+            // ===== VALIDASI ANGKA =====
+            $.validator.methods.number = function (value, element) {
+                value = value.replace(",", ".");
+                return this.optional(element) || !isNaN(value);
+            };
+
+            // ===== SELECT2 =====
+            $(".select2-pokok").select2({ placeholder: "Pilih makanan pokok", allowClear: true });
+            $(".select2-lauk").select2({ placeholder: "Pilih lauk", allowClear: true });
+            $(".select2-buah").select2({ placeholder: "Pilih buah", allowClear: true });
+            $(".select2-sayur").select2({ placeholder: "Pilih sayuran", allowClear: true });
+
+        });
+    </script>
+
+
+</head>
+<body>
+    @{
+        string fotoNavbar = "images.jpg";
+
+        if (Request.IsAuthenticated)
+        {
+            using (var db = new ApplicationDbContext())
+            {
+                var userId = User.Identity.GetUserId();
+                var user = db.Users.Find(userId);
+
+                if (!string.IsNullOrEmpty(user?.fotoprofil))
+                {
+                    fotoNavbar = user.fotoprofil;
+                }
+            }
+        }
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="/">Sistem Rekomendasi Menu</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Home", "Index", "Home", null, new { @class = "nav-link" })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("About", "About", "Home", null, new { @class = "nav-link" })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Form", "Form", "Home", null, new { @class = "nav-link" })
+                        </li>
+
+                        @if (Request.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center"
+                                   href="#" role="button" data-bs-toggle="dropdown">
+                                    <img src="@Url.Content("~/Content/image/" + fotoNavbar)"
+                                         class="rounded-circle me-2"
+                                         width="32"
+                                         height="32"
+                                         style="object-fit:cover;" />
+
+
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        @Html.ActionLink("Profil", "Profil", "Home",
+                                            null, new { @class = "dropdown-item" })
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        @using (Html.BeginForm("LogOff", "Account",
+                                            FormMethod.Post, new { id = "logoutForm" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <a href="javascript:void(0);"
+                                               class="dropdown-item text-danger"
+                                               onclick="document.getElementById('logoutForm').submit();">
+                                                Logout
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                @Html.ActionLink("Login", "Login", "Account",
+                                    null, new { @class = "nav-link" })
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+<style>
+    .profil-foto {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #ffb703;
+    }
+</style>

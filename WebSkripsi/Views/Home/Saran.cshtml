@@ -1,0 +1,460 @@
+﻿@model List<WebSkripsi.Models.KombinasiMenuViewModel>
+
+@{
+    var gizi = ViewBag.KebutuhanGizi as Dictionary<string, Tuple<double, double>>;
+    int page = ViewBag.Page ?? 1;
+    int pageSize = ViewBag.PageSize ?? 10;
+    int totalItems = ViewBag.TotalItems ?? Model.Count; // fallback kalau tidak ada
+    int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+
+}
+
+
+
+<div class="container" style="margin-top : 10px">
+
+    @if (Model != null && Model.Any() && Model[0].klien != null)
+
+    {
+        <h4>Data Diri</h4>
+        <table class="table table-sm data-diri-table">
+            <tr>
+                <td>Nama</td>
+                <td class="text-right">@Model[0].klien.nama</td>
+            </tr>
+            <tr>
+                <td>Umur</td>
+                <td class="text-right">@Model[0].klien.umur tahun</td>
+            </tr>
+
+            <tr>
+                <td>Tinggi Badan</td>
+                <td class="text-right">@Model[0].klien.tinggi cm</td>
+            </tr>
+            <tr>
+                <td>Berat Badan</td>
+                <td class="text-right">@Model[0].klien.berat kg</td>
+            </tr>
+
+        </table>
+
+        <div class="d-flex justify-content-end mb-3">
+            @using (Html.BeginForm("Pencarian", "Home", FormMethod.Get))
+            {
+                <div class="input-group" style="width: 250px;">
+                    <input type="text" name="keyword" class="form-control" placeholder="Cari menu..." value="@ViewBag.Keyword" />
+                    <button type="submit" class="btn btn-primary">Cari</button>
+                </div>
+            }
+        </div>
+
+
+
+        //<input type="text" id="searchInput" class="form-control mb-3" placeholder="Cari berdasarkan nama makanan...">
+
+        <table class="table table-striped table-menu">
+
+            <thead>
+                <tr>
+                    <th>Menu</th>
+                    <th>Pokok</th>
+                    <th>Lauk</th>
+                    <th>Sayur</th>
+                    <th>Buah</th>
+                    <th>Penalti</th>
+                    <th>Fitness</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="menuTableBody">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var item = Model[i];
+                    int nomorMenu = (page - 1) * pageSize + (i + 1);
+                    string searchText = $"{item.Pokok} {item.Lauk} {item.Sayur} {item.Buah}".ToLower();
+
+                    <!-- Setiap baris memiliki kelas 'data-row' dan atribut untuk pencarian -->
+                    <tr class="data-row" data-search="@searchText" data-index="@i">
+                        <td class="text-center">@nomorMenu</td>
+                        <td>@item.Pokok : @item.BeratPokok gram</td>
+                        <td>@item.Lauk : @item.BeratLauk gram</td>
+                        <td>@item.Sayur : @item.BeratSayur gram</td>
+                        <td>@item.Buah : @item.BeratBuah gram</td>
+                        <td><span class="penalty-badge">@item.Penalty.ToString("0.##")</span></td>
+                        <td><span class="fitness-badge">@item.Fitness.ToString("0.##")</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#detailModal-@i">
+                                Detail Gizi
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        if (totalPages > 1)
+        {
+            <nav>
+                <ul class="pagination justify-content-center mt-3">
+
+                    <li class="page-item @(page <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("Pencarian", new { page = page - 1, keyword = ViewBag.Keyword })">
+                            Prev
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == page ? "active" : "")">
+                            <a href="@Url.Action("Pencarian", new { page = i, keyword = ViewBag.Keyword })"
+                               class="page-link @(i == ViewBag.Page ? "active" : "")">
+                                @i
+                            </a>
+
+                        </li>
+                    }
+
+                    <li class="page-item @(page >= totalPages ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("Pencarian", new { page = page + 1, keyword = ViewBag.Keyword })">
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+
+
+
+        <!-- MODAL DETAILS -->
+        for (int i = 0; i < Model.Count; i++)
+        {
+            var item = Model[i];
+            int nomorMenu = (page - 1) * pageSize + (i + 1);
+            <div class="modal fade" id="detailModal-@i" tabindex="-1" aria-labelledby="detailLabel-@i" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="detailLabel-@i">Detail Kandungan Gizi</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+
+                        <!-- modal-body: dua panel kiri-kanan -->
+                        <div class="modal-body d-flex gap-3 flex-wrap">
+
+                            <!-- PANEL KIRI: KEBUTUHAN GIZI -->
+                            <div class="panel-gizi">
+                                <h5 class="text-center mb-3">Kebutuhan Gizi Harian</h5>
+                                <div class="table-wrap">
+                                    <table class="table table-bordered table-striped small text-center mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Jenis Gizi</th>
+                                                <th>Min</th>
+                                                <th>Max</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Energi (kkal)</td><td>@gizi["Energi"].Item1.ToString("0.##")</td><td>@gizi["Energi"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Karbo (g)</td><td>@gizi["Karbo"].Item1.ToString("0.##")</td><td>@gizi["Karbo"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Protein (g)</td><td>@gizi["Protein"].Item1.ToString("0.##")</td><td>@gizi["Protein"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Lemak (g)</td><td>@gizi["Lemak"].Item1.ToString("0.##")</td><td>@gizi["Lemak"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Purin (mg)</td><td>@gizi["Purin"].Item1.ToString("0.##")</td><td>@gizi["Purin"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Kalium (mg)</td><td>@gizi["Kalium"].Item1.ToString("0.##")</td><td>@gizi["Kalium"].Item2.ToString("0.##")</td></tr>
+                                            <tr><td>Fosfor (mg)</td><td>@gizi["Fosfor"].Item1.ToString("0.##")</td><td>@gizi["Fosfor"].Item2.ToString("0.##")</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- PANEL KANAN: KANDUNGAN MENU -->
+                            <div class="panel-gizi">
+                                <h5 class="text-center mb-3">Kandungan Menu @nomorMenu</h5>
+                                <div class="table-wrap">
+                                    <table class="table table-bordered table-striped small text-center mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Jenis Gizi</th>
+                                                <th>Jumlah</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Energi (kkal)</td><td>@item.Gizi[0].ToString("0.##")</td></tr>
+                                            <tr><td>Karbo (g)</td><td>@item.Gizi[1].ToString("0.##")</td></tr>
+                                            <tr><td>Protein (g)</td><td>@item.Gizi[2].ToString("0.##")</td></tr>
+                                            <tr><td>Lemak (g)</td><td>@item.Gizi[3].ToString("0.##")</td></tr>
+                                            <tr><td>Purin (mg)</td><td>@item.Gizi[4].ToString("0.##")</td></tr>
+                                            <tr><td>Kalium (mg)</td><td>@item.Gizi[5].ToString("0.##")</td></tr>
+                                            <tr><td>Fosfor (mg)</td><td>@item.Gizi[6].ToString("0.##")</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p><strong>Tidak ada kombinasi yang ditemukan.</strong></p>
+    }
+</div>
+
+<style>
+    .container {
+        max-width: 900px;
+    }
+
+    /* Perbaikan styling Data Diri */
+    .data-diri-table {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e4e4e4;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+        .data-diri-table tr td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e4e4e4;
+            font-size: 14px;
+        }
+
+        .data-diri-table tr:last-child td {
+            border-bottom: none; /* hilangkan garis di baris terakhir */
+        }
+
+        /* Label kiri */
+        .data-diri-table td:first-child {
+            font-weight: 600;
+            color: #333;
+            width: 45%;
+        }
+
+        /* Nilai kanan tetap rata kanan */
+        .data-diri-table td:last-child {
+            text-align: right;
+            font-weight: 500;
+            color: #555;
+        }
+
+
+    h4 {
+        padding-top: 10px;
+        margin-bottom: 5px;
+        font-weight: 700;
+        font-size: 15px;
+        text-transform: uppercase;
+        color: #283618;
+    }
+
+
+    body {
+        background: #f7f4ef;
+        color: #333;
+        padding-top: 20px;
+    }
+
+    /* Tabel Menu */
+    .table-menu {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e2e2;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+        /* Header elegan */
+        .table-menu thead th {
+            background: #3d5a40; /* hijau gelap elegan */
+            color: #ffffff;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* Baris data */
+        .table-menu tbody tr {
+            transition: 0.2s ease-in-out;
+        }
+
+        .table-menu tbody td {
+            vertical-align: middle;
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+            padding: 10px;
+        }
+
+        /* Alternating row */
+        .table-menu tbody tr:nth-child(even) {
+            background: #f6f6f6;
+        }
+
+        /* Hover halus dan berkelas */
+        .table-menu tbody tr:hover {
+            background: #e9f0e5;
+            transform: scale(1.002);
+            cursor: pointer;
+        }
+
+        /* Kolom makanan rata kiri */
+        .table-menu tbody td:nth-child(2),
+        .table-menu tbody td:nth-child(3),
+        .table-menu tbody td:nth-child(4),
+        .table-menu tbody td:nth-child(5) {
+            text-align: left;
+        }
+
+    /* Badge Penalti & Fitness */
+    .penalty-badge {
+        background: #c0392b;
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 18px;
+        font-weight: 600;
+    }
+
+    .fitness-badge {
+        background: #1565c0;
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 18px;
+        font-weight: 600;
+    }
+
+    /* Tombol Aksi */
+    .btn-success {
+        background-color: #3d5a40 !important;
+        border: none !important;
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 6px;
+    }
+
+        .btn-success:hover {
+            background-color: #314b34 !important;
+        }
+
+    /* Modal styling sesuai tema */
+    .modal-content {
+        border-radius: 14px;
+        border: 1px solid #e1e1e1;
+        background: #ffffff;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-header {
+        background: #ffffff;
+        border-bottom: 1px solid #eeeeee;
+        padding: 14px 20px;
+    }
+
+    .modal-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .modal-dialog {
+        max-width: 900px; /* bisa naik ke 1000 kalau mau lebih luas */
+        width: 90%;
+    }
+
+    .modal-body {
+        display: flex;
+        flex-wrap: nowrap; /* jangan pindah ke bawah */
+        gap: 24px;
+        justify-content: space-between;
+    }
+
+    .modal-footer {
+        background: #ffffff;
+        border-top: 1px solid #eeeeee;
+        padding: 12px 16px;
+    }
+
+
+    .btn-secondary {
+        background: #d0d0d0;
+        border: none;
+        color: #333;
+        font-weight: 500;
+    }
+
+        .btn-secondary:hover {
+            background: #b8b8b8;
+        }
+
+    /* Panel kiri kanan */
+    .panel-gizi {
+        flex: 1;
+        min-width: 0;
+        background: #ffffff;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #e8e8e8;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* Table dalam modal */
+    .table-wrap table {
+        font-size: 13px;
+    }
+
+    .table-wrap thead th {
+        background: #f4f4f4;
+        color: #444;
+        font-weight: 600;
+        border-bottom: 1px solid #dedede;
+    }
+
+    .table-wrap tbody tr:hover {
+        background: #f9f9f9;
+        transition: 0.15s ease;
+    }
+
+    .navbar {
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        border-radius: 0;
+        backdrop-filter: blur(5px);
+        padding-top: 4px; /* kecil dari biasanya */
+        padding-bottom: 4px;
+        min-height: 40px; /* bisa disesuaikan lagi */
+    }
+
+    .navbar-brand {
+        font-size: 18px; /* kecilin teks brand */
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .nav-link {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        font-size: 15px;
+    }
+
+    .form-control {
+        border-radius: 20px 0 0 20px;
+    }
+
+    .btn-primary {
+        border-radius: 0 20px 20px 0;
+    }
+
+    .input-group {
+        box-shadow: 0 0 6px rgba(0,0,0,0.15);
+    }
+</style>

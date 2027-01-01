@@ -1,0 +1,42 @@
+Id;Nama;Energi;Protein;Lemak;Karbohidrat;Kalium;Fosfor;Purin
+MP1;Beras putih;180;3;0.3;39.8;38;27;6
+MP2;Beras hitam;351;8;1.3;76.9;105;198;5
+MP3;Ketan hitam;360;8;2.3;74.5;288;347;111
+MP4;Ketan putih;361;7.4;0.8;78.4;282;157;125
+MP5;Beras ladang;376;7.5;3.8;78;70;110;9
+MP6;Beras merah;352;7.3;0.9;76.2;91;63;8
+MP7;Jagung muda;147;5.1;0.7;31.5;33.6;118;10
+MP8;Jagung pipil kering;366;9.8;7.3;69.1;79.4;118;24
+MP9;Bihun;348;4.7;0.1;82.1;5;35;13
+MP10;Tepung jagung kuning;355;9.2;3.9;73.7;24.4;256;55
+MP11;Tepung jagung putih;355;9.2;3.9;73.7;24.4;256;54
+MP12;Tepung Maizena;341;0.3;0;85;9;30;54
+MP13;Makaroni;353;8.7;0.4;78.7;0;80;17
+MP14;Mie basah;88;0.6;3.3;14;13.5;13;58
+MP15;Mie kering;339;10;1.7;6.3;83;143;60
+MP16;Roti;248;8;1.2;50;91;95;24
+MP17;Tepung terigu;333;9;1;77.2;0;150;12
+MP18;Biskuit;458;6.9;14.4;75.1;20.3;87;7
+MP19;Jagung titi;374;9.4;2.2;79.1;70;142;51
+MP20;Bengkuang;59;1.4;0.2;12.8;244;18;3
+MP21;Kentang;87;2.1;0.2;13.5;300;58;6.5
+MP22;Singkong;154;1;0.3;36.8;271;24;9
+MP23;Talas;163;1.4;0.4;25;323;67;10
+MP24;Ubi jalar kuning;119;0.5;0.4;25.1;1;40;8
+MP25;Ubi jalar putih;88;0.4;0.4;20.6;4;10;7
+MP26;Ubi jalar merah;151;1.6;0.3;35.4;566;74;7
+MP27;Tepung kentang;347;0.3;0.1;85.6;156.3;30;9
+MP28;Tepung singkong;363;1.1;0.5;88.2;7.1;125;9
+MP29;Tepung talas;332;5.7;0.6;76.1;1404;302;10
+MP30;Tepung ubi;354;2.8;0.6;84.4;940;125;7
+MP31;Kacang hijau;323;22.9;1.5;56.8;893.9;319;222
+MP32;Kacang hitam;346;16.6;1.7;66.1;0;300;70
+MP33;Kacang kapri;98;6.7;0.4;17.7;296.6;122;84
+MP34;Kacang merah;314;22.1;1.1;56.2;1265.5;429;92
+MP35;Kacang merah segar;171;11;2.2;28;360.7;134;90
+MP36;Kacang mete;616;16.3;48.4;28.7;692;521;25
+MP37;Biji kacang panjang kering;357;17.3;1.5;10.6;1109.4;437;50
+MP38;Kacang tunis;351;12.2;1.2;72.9;0;220;53
+MP39;Lamtoro biji muda;85;5.7;0.3;15.4;485.7;53;67
+MP40;Lamtoro biji tua;148;10.6;0.5;26.2;638.5;59;63
+MP41;Biji nangka;165;4.2;0.1;36.7;179;200;78

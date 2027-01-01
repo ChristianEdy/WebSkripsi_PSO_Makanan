@@ -1,0 +1,162 @@
+﻿@model WebSkripsi.Models.ProfilViewModel
+@{
+    ViewBag.Title = "Profil";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- PESAN -->
+            @if (TempData["Pesan"] != null)
+            {
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i>
+                    @TempData["Pesan"]
+                </div>
+            }
+
+            <div class="card shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-4">
+                        <i class="bi bi-person-circle"></i> Profil Pengguna
+                    </h4>
+
+                    @using (Html.BeginForm("Profil", "Home", FormMethod.Post,
+                           new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <!-- FOTO -->
+                        <div class="text-center mb-4">
+                            <img src="~/Content/images/@Model.FotoProfil"
+                                 class="rounded-circle shadow"
+                                 width="150"
+                                 height="150"
+                                 style="object-fit:cover;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ganti Foto Profil</label>
+                            <input type="file" name="UploadFoto" class="form-control" />
+                        </div>
+
+                        <hr />
+
+                        <!-- NAMA -->
+                        <div class="mb-3">
+                            <label class="form-label">Nama</label>
+                            @Html.TextBoxFor(m => m.Nama, new
+                            {
+                                @class = "form-control",
+                                @readonly = "readonly"
+                            })
+                        </div>
+
+                        <!-- UMUR -->
+                        <div class="mb-3">
+                            <label class="form-label">Umur</label>
+                            <input type="text"
+                                   class="form-control"
+                                   value="@Model.umur tahun"
+                                   readonly />
+                        </div>
+
+                        <!-- TINGGI -->
+                        <div class="mb-3">
+                            <label class="form-label">Tinggi Badan (cm)</label>
+                            @Html.TextBoxFor(m => m.Tinggi, new
+                            {
+                                @class = "form-control",
+                                @readonly = "readonly"
+                            })
+                        </div>
+
+                        <!-- BERAT -->
+                        <div class="mb-3">
+                            <label class="form-label">Berat Badan (kg)</label>
+                            @Html.TextBoxFor(m => m.Berat, new
+                            {
+                                @class = "form-control"
+                            })
+                            @Html.ValidationMessageFor(m => m.Berat, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- BUTTON -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill">
+                                <i class="bi bi-save"></i> Simpan Perubahan
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .profil-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .profil-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 30px 35px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .profil-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+        .profil-header i {
+            font-size: 55px;
+            color: #ffb703;
+        }
+
+        .profil-header h4 {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .profil-header p {
+            font-size: 14px;
+            color: #777;
+        }
+
+    .form-group label {
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .form-group i {
+        margin-right: 6px;
+        color: #ffb703;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px 14px;
+    }
+
+    .btn-save {
+        border-radius: 30px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-save:hover {
+            background-color: #fb8500;
+            transform: translateY(-2px);
+        }
+</style>

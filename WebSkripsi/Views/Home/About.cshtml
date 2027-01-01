@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+
+<div class="about-container">
+    <h2 class="about-title">About</h2>
+
+    <p>
+        Aplikasi ini dikembangkan untuk membantu menentukan kombinasi menu makanan optimal
+        bagi penderita asam urat. Aplikasi ini menggunakan algoritma
+        <strong>Particle Swarm Optimization (PSO)</strong> untuk menghitung kombinasi terbaik
+        dari makanan pokok, lauk, sayur, dan buah berdasarkan kebutuhan gizi harian.
+    </p>
+
+    <p>
+        Fitur utama meliputi perhitungan kebutuhan gizi, pemilihan data makanan dari database,
+        perhitungan kombinasi optimal.
+    </p>
+
+    <p>
+        Aplikasi dibangun menggunakan <strong>ASP.NET MVC</strong> dan <strong>C#</strong>
+        sebagai bagian dari proyek tugas akhir.
+    </p>
+
+    <hr />
+
+    <p class="about-footer">
+        © @DateTime.Now.Year — Dibuat oleh Christian Edy
+    </p>
+</div>
+
+<script>
+    /* Container styling */
+about-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Title */
+about-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+.about-container p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* Horizontal line */
+.about-container hr {
+    border: none;
+    height: 1 px;
+    background: #e6e6e6;
+    margin: 25px 0;
+}
+
+/* Footer text */
+.about-footer {
+        color: #888;
+    font-size: 14px;
+    text-align: center;
+    };
+
+</script>

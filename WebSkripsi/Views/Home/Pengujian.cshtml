@@ -1,0 +1,163 @@
+﻿@{
+    ViewBag.Title = "Hasil Pengujian PSO";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var waktuIterasi = ViewBag.Waktu as List<double>;
+    var menuValid = ViewBag.MenuValidPerIterasi as List<int>;
+    double rataWaktu = ViewBag.wakturata2 ?? 0;
+    double rataMenu = ViewBag.Rata2Menu ?? 0;
+    int jumlah = ViewBag.JumlahMenu;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📊 Hasil Pengujian Algoritma PSO</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-primary text-center">Jumlah Menu</h5>
+                <p class="text-center fs-4 fw-bold">@jumlah</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-primary text-center">⏱️ Rata-rata Waktu Iterasi</h5>
+                <p class="text-center fs-4 fw-bold">@rataWaktu.ToString("0.###") detik</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5 class="text-success text-center">🍽️ Rata-rata Menu Valid</h5>
+                <p class="text-center fs-4 fw-bold">@rataMenu.ToString("0.##") menu/iterasi</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow p-4">
+        <h4 class="text-center mb-3">📈 Statistik Setiap Iterasi</h4>
+        <table class="table table-bordered text-center align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Iterasi</th>
+                    <th>Jumlah Menu Valid (Penalti 0)</th>
+                    <th>Waktu (detik)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (waktuIterasi != null && menuValid != null)
+                {
+                    for (int i = 0; i < waktuIterasi.Count; i++)
+                    {
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>@menuValid[i]</td>
+                            <td>@waktuIterasi[i].ToString("0.###")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="3" class="text-muted">Belum ada data hasil pengujian.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Index", "InputDataPasien")" class="btn btn-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Kembali ke Input
+        </a>
+    </div>
+</div>
+<h3>Kemunculan Bahan PSO</h3>
+<div class="summary-panel mb-4">
+    <h3>Kemunculan Tiap Iterasi</h3>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Iterasi</th>
+                <th>Pokok</th>
+                <th>Lauk</th>
+                <th>Sayur</th>
+                <th>Buah</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.ListJumlahMuncul != null)
+            {
+                int i = 1;
+                foreach (var item in ViewBag.ListJumlahMuncul)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>
+                            @foreach (var p in item.JumlahPokok)
+                            {
+                                <div>@p.Key: @p.Value</div>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var l in item.JumlahLauk)
+                            {
+                                <div>@l.Key: @l.Value</div>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var s in item.JumlahSayur)
+                            {
+                                <div>@s.Key: @s.Value</div>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var b in item.JumlahBuah)
+                            {
+                                <div>@b.Key: @b.Value</div>
+                            }
+                        </td>
+                    </tr>
+                    i++;
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
+
+@{
+    var arrKemunculan = ViewBag.ArrKemunculanPSO as Dictionary<string, double>[];
+}
+
+@if (arrKemunculan != null)
+{
+    for (int i = 0; i < arrKemunculan.Length; i++)
+    {
+        <h4>
+            @(
+         i == 0 ? "Pokok" :
+         i == 1 ? "Lauk" :
+         i == 2 ? "Sayur" :
+         i == 3 ? "Buah" : "Lain"
+     )
+        </h4>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>Nama</th>
+                <th>Rata-rata</th>
+            </tr>
+            @foreach (var kvp in arrKemunculan[i])
+            {
+                <tr>
+                    <td>@kvp.Key</td>
+                    <td>@kvp.Value</td>
+                </tr>
+            }
+        </table>
+    }
+}
+
+
+<div class="chart-container">
+    <canvas id="waktuChart"></canvas>
+</div>
+

@@ -1,0 +1,75 @@
+﻿@model WebSkripsi.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+<main class="pt-5">
+    <div class="register-card mt-5">
+        <h3 class="text-center mb-4">Registrasi Akun</h3>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Nama)
+                @Html.TextBoxFor(m => m.Nama, new { @class = "form-control" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.Berat)
+                    @Html.TextBoxFor(m => m.Berat, new { @class = "form-control", placeholder = "kg" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.Tinggi)
+                    @Html.TextBoxFor(m => m.Tinggi, new { @class = "form-control", placeholder = "cm" })
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.TanggalLahir)
+                @Html.TextBoxFor(m => m.TanggalLahir, "{0:yyyy-MM-dd}",
+                    new { @type = "date", @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.TanggalLahir, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.JenisKelamin)
+                @Html.DropDownListFor(m => m.JenisKelamin,
+                    new SelectList(new[] { "laki-laki", "perempuan" }),
+                    "Pilih Jenis Kelamin",
+                    new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="form-group mb-4">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+            </div>
+            <div class="form-group mb-4">
+                @Html.LabelFor(m => m.ConfirmPassword)
+                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+
+            </div>
+
+
+            <button type="submit" class="btn btn-register">Daftar</button>
+        }
+    </div>
+</main>
+
+    
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
